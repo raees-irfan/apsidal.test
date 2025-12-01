@@ -1,0 +1,247 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0a0a0a;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* Hero Section with Comet Effect */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background: #000000;
+}
+
+#canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #000000 0%, #0f0f1e 50%, #1a1a2e 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.company-name {
+    font-size: 6rem;
+    font-weight: 200;
+    color: #ffffff;
+    letter-spacing: 15px;
+    margin-bottom: 20px;
+    animation: fadeInDown 1.2s ease-out;
+}
+
+.tagline {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: #8892b0;
+    letter-spacing: 2px;
+    animation: fadeInUp 1.2s ease-out 0.3s both;
+    text-transform: uppercase;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Stars background */
+.stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.star {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 4s infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { 
+        opacity: 0.2; 
+    }
+    50% { 
+        opacity: 0.8; 
+    }
+}
+
+/* Content Sections */
+.content-section {
+    padding: 100px 20px;
+    background: #0a0a0a;
+}
+
+.content-section.dark {
+    background: #050505;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h2 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: #ffffff;
+    margin-bottom: 50px;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+/* Products Grid */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.product-card {
+    background: #111111;
+    padding: 40px 30px;
+    border: 1px solid #1f1f1f;
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    border-color: #3a3a3a;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.product-card h3 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.product-card p {
+    font-size: 1rem;
+    color: #8892b0;
+    line-height: 1.6;
+}
+
+/* Features */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.feature {
+    text-align: center;
+}
+
+.feature h3 {
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.feature p {
+    font-size: 0.95rem;
+    color: #8892b0;
+    line-height: 1.6;
+}
+
+/* Contact Section */
+.contact-text {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #8892b0;
+    margin-bottom: 30px;
+}
+
+.cta-button {
+    display: block;
+    margin: 0 auto;
+    padding: 15px 50px;
+    font-size: 1rem;
+    background: transparent;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.cta-button:hover {
+    background: #ffffff;
+    color: #000000;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .company-name {
+        font-size: 3rem;
+        letter-spacing: 8px;
+    }
+    
+    .tagline {
+        font-size: 0.85rem;
+        padding: 0 20px;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    .content-section {
+        padding: 60px 20px;
+    }
+
+    .products-grid,
+    .features {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
